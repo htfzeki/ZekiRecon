@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZekiRecon Setup - Get Your API Key</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #0f0f1a;
+      color: #e8e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      background: #1a1a2e;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(102, 126, 234, 0.3);
+      border: 1px solid #667eea;
+      max-width: 600px;
+      width: 100%;
+      padding: 2.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.5rem;
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #9999aa;
+      margin-bottom: 2rem;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .section p {
+      font-size: 0.9rem;
+      color: #c8c8d8;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .section ul {
+      list-style: none;
+      margin-left: 0;
+      margin-bottom: 1rem;
+    }
+
+    .section li {
+      font-size: 0.9rem;
+      color: #c8c8d8;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .section li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    .tier-info {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+      border: 1px solid #667eea;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tier-header {
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .tier-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .tier-item:last-child {
+      border-bottom: none;
+    }
+
+    .tier-label {
+      color: #9999aa;
+      font-weight: 500;
+    }
+
+    .tier-value {
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .api-input-section {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+      border: 1px solid #2a2a3e;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .api-input-section label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: #232338;
+      border: 1px solid #2a2a3e;
+      border-radius: 6px;
+      color: #e8e8f0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+      background: #282840;
+    }
+
+    .input-hint {
+      font-size: 0.75rem;
+      color: #9999aa;
+      margin-top: 0.5rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .button-group button:only-child {
+      flex: 1;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.875rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #232338;
+      color: #a5b4fc;
+      border: 1px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #282840;
+      border-color: #a5b4fc;
+    }
+
+    .external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .external-link:hover {
+      color: #a5b4fc;
+    }
+
+    .status-message {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-message.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+    }
+
+    .status-message.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+
+    .note {
+      background: linear-gradient(135deg, rgba(118, 75, 162, 0.08) 0%, rgba(102, 126, 234, 0.08) 100%);
+      border-left: 3px solid #764ba2;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #c8c8d8;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .tier-info {
+        padding: 1rem;
+      }
+
+      .tier-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <img src="ZekiReconIcon.png" alt="ZekiRecon Logo">
+      </div>
+      <h1>ZekiRecon Setup</h1>
+      <p class="subtitle">Get your VirusTotal API key to get started</p>
+    </div>
+
+    <div id="status-message" class="status-message"></div>
+
+    <div class="section">
+      <h2>How to Get Your API Key</h2>
+      <ol class="steps">
+        <li>Sign in to your VirusTotal account</li>
+        <li>Go to <a href="https://www.virustotal.com/gui/my-apikey" target="_blank" class="external-link">API Key Settings</a></li>
+        <li>Copy your API key</li>
+        <li>Paste it below and save</li>
+      </ol>
+      <p style="margin-top: 1rem; font-size: 0.85rem; color: #9999aa;"><strong>Direct:</strong> virustotal.com/gui/user/YOUR_USERNAME/apikey</p>
+    </div>
+
+    <div class="section">
+      <h2>Free Tier Limits</h2>
+      <div class="tier-info">
+        <div class="tier-header">Standard Public API</div>
+        <div class="tier-item">
+          <span class="tier-label">Request Rate</span>
+          <span class="tier-value">4 lookups / min</span>
+        </div>
+        <div class="tier-item">
+          <span class="tier-label">Daily Quota</span>
+          <span class="tier-value">500 lookups / day</span>
+        </div>
+        <div class="tier-item">
+          <span class="tier-label">Monthly Quota</span>
+          <span class="tier-value">15.5 K lookups / month</span>
+        </div>
+        <div class="tier-item">
+          <span class="tier-label">Access Level</span>
+          <span class="tier-value">Limited</span>
+        </div>
+        <div class="tier-item">
+          <span class="tier-label">Commercial Use</span>
+          <span class="tier-value" style="color: #ef4444;">Not Allowed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Enter Your API Key</h2>
+      <div class="api-input-section">
+        <label for="api-key">API Key</label>
+        <input 
+          type="password" 
+          id="api-key" 
+          placeholder="Paste your API key here"
+          autocomplete="off"
+        >
+        <div class="input-hint">Stored locally and never shared</div>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn-primary" id="save-btn">Save & Continue</button>
+    </div>
+
+    <div class="note">
+      <strong>Premium Upgrade:</strong> Need higher limits? VirusTotal Premium offers increased request rates and commercial usage rights.
+    </div>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>

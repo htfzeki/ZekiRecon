@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ZekiRecon: VirusTotal Link Sandbox",
+  "version": "1.0.0",
+  "description": "Right-click a link to query VirusTotal without visiting.",
+  "permissions": ["contextMenus", "notifications", "storage", "tabs"],
+  "host_permissions": ["https://www.virustotal.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "128": "ZekiReconIcon.png"
+  }
+}
